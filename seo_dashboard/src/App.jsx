@@ -203,7 +203,7 @@ const App = () => {
 
   return (
     <div>
-      <h1>SEO</h1>
+      <h2>UNITED ORGANIC SEO RANK</h2>
       <hr />
       <div>
       <MetadataForm
@@ -257,7 +257,7 @@ const App = () => {
           onRemoveItem={handleRemoveStory}
       />*/}
 
-
+      {/*
       <Button handleClick={() => console.log('Clicked button 1')}>
         Click Button 1!!
       </Button>
@@ -279,6 +279,7 @@ const App = () => {
         value={checkedTwo}
         onChange={handleCheckboxTwo}
       />
+      */}
     </div>
   );
 }
