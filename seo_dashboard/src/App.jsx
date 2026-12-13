@@ -95,7 +95,9 @@ const useStorageState = (key, initialState) => {
 
 
 
-const API_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/fetch_all/';
+//const API_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/fetch_all/';
+const API_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/fetch/rank/domains/';
+//const API_ENDPOINT = 'http://localhost:8000/fetch/rank/domains/';
 //const API_ENDPOINT = 'http://localhost:8000/fetch_all/';
 // When no business logic is present and the function's only
 // purpose is to return a value, curly brackets can be removed
@@ -129,8 +131,10 @@ const App = () => {
   const apiParams = {
     location: selectedLocation,
     service: selectedService,
-    url: "https://unitedpropertyservices.au/"  
+    domain: 'unitedpropertyservices.au'  
   }
+
+
 
 
   // To be used for conditional rendering
@@ -216,6 +220,10 @@ const App = () => {
       <button onClick={handleFetchRanking} disabled={!selectedLocation || !selectedService}>
         View Ranking
       </button>
+      <hr />
+      <br></br>
+      <body>The chart is based on the highest ranking url under the unitedpropertyservices domain</body>
+      <br></br>
       </div>
       </div>
       

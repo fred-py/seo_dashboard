@@ -43,7 +43,7 @@ const RankingChart = ({ data }) => {
                 },
                 
                 title: {
-                    text: 'SEO Performance - Google Search Position Tracking',
+                    text: '',
                 },
 
                 width: 850,
