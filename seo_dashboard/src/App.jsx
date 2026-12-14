@@ -221,9 +221,9 @@ const App = () => {
         View Ranking
       </button>
       <hr />
-      <br></br>
-      <body>The chart is based on the highest ranking url under the unitedpropertyservices domain</body>
-      <br></br>
+      <br />
+      <p>The chart is based on the highest ranking url under the unitedpropertyservices domain</p>
+      <br />
       </div>
       </div>
       
