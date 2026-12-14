@@ -73,7 +73,7 @@ const RankingChart = ({ data }) => {
                     },
                     reverse: true, // Invert ranking on axis
                     autorange: false,
-                    range: [10, 1],
+                    range: [10.5, 0.5],
                     tickformat: 'd',
                     dtick: 1  // Display all ranking positions
                 },
