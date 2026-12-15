@@ -3,8 +3,14 @@ import './App.css';
 import LineChart from './components/line-chart/LineChart'
 import MetadataForm from './components/form/Form';
 import axios from 'axios';
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarInset,
+ } from './components/ui/sidebar';
 
-//import DropDown from './components/dropdown/Dropdown';
 
 
 
@@ -206,91 +212,46 @@ const App = () => {
   
 
   return (
-    <div>
-      <h2>UNITED ORGANIC SEO RANK</h2>
-      <hr />
+    <SidebarProvider>
+    <Sidebar>
+      <SidebarContent>
+        <SidebarGroup>
+          <MetadataForm
+            selectedLocation={selectedLocation}
+            setSelectedLocation={setSelectedLocation}
+            selectedService={selectedService}
+            setSelectedService={setSelectedService}
+          />
+          <button
+            onClick={handleFetchRanking}
+            disabled={!selectedLocation || !selectedService}
+          >
+            View Ranking
+          </button>
+          <p>The chart is based on the highest ranking URL under the unitedpropertyservices domain</p>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+
+    <SidebarInset>
       <div>
-      <MetadataForm
-        selectedLocation={selectedLocation}
-        setSelectedLocation={setSelectedLocation}
-        selectedService={selectedService}
-        setSelectedService={setSelectedService}
-      />
-      <div>
-      <button onClick={handleFetchRanking} disabled={!selectedLocation || !selectedService}>
-        View Ranking
-      </button>
-      <hr />
-      <br />
-      <p>The chart is based on the highest ranking url under the unitedpropertyservices domain</p>
-      <br />
-      </div>
+        <h2>UNITED ORGANIC SEO RANK</h2>
+        <hr />
+
+        {ranking.isError && <p>Something went wrong...</p>}
+
+        {ranking.isLoading ? (
+          <p>Loading...</p>
+        ) : (
+          hasData && <LineChart data={ranking} />
+        )}
       </div>
       
-      { /*Error handling triggered if any issues 
-      occur during data fetching
-      if isError is True the below paragraph will load 
-      */}
-      {ranking.isError && <p>Something went wrong...</p>}                                                        
-
-      { /* conditionally rendering the list
-        'Loading...' wil render until data is received. */}
-      {ranking.isLoading ? (
-        <p>Loading...</p>
-      ) : (
-        hasData && <LineChart data={ranking}/>
-      )}
-
-      <InputWithLabel
-        id="search"
-        value={searchTerm}
-        isFocused  // Shorthand for isFocused={true}
-        onInputChange={handleSearch}
-        > 
-        
-        {/*
-        React elements eg. label can be accessed
-        via the children prop instead of the label prop.
-        The children prop can be used to render everything
-        that needs to render in the <InputWithLabel>
-        opening and closing tag
-        */}
-
-        <strong>Search:</strong> 
-      </InputWithLabel>
-      
-      {/*
-      <List
-          list={searchedStories}
-          onRemoveItem={handleRemoveStory}
-      />*/}
-
-      {/*
-      <Button handleClick={() => console.log('Clicked button 1')}>
-        Click Button 1!!
-      </Button>
-
-      <Button
-        type="submit"
-        handleClick={() => console.log('Clicked button 2')}>
-        Click Button 2 type submit!!
-      </Button>
-
-      <Checkbox
-        label="Group by keyword"
-        value={checkedOne}
-        onChange={handleCheckboxOne}
-      />
-
-      <Checkbox
-        label="Group by service"
-        value={checkedTwo}
-        onChange={handleCheckboxTwo}
-      />
-      */}
-    </div>
+    </SidebarInset>
+    </SidebarProvider>
   );
-}
+};
+
 
 // Object Destructing instead
 // {search, onSearch} replaces props container
@@ -411,4 +372,3 @@ const Checkbox = ({ label, value, onChange }) => {
 
 
 export default App
-

@@ -27,9 +27,7 @@ const RankingChart = ({ data }) => {
             type: 'scatter',
             mode: 'lines+markers',
             marker: { size: 6 },
-            line: {
-                width: 1,
-            },
+            line: { width: 1 },
         };
         })
     
@@ -73,9 +71,9 @@ const RankingChart = ({ data }) => {
                     },
                     reverse: true, // Invert ranking on axis
                     autorange: false,
-                    range: [10.5, 0.5],
+                    range: [10, 0],
                     tickformat: 'd',
-                    dtick: 1  // Display all ranking positions
+                    dtick: 1,  // Display all ranking positions
                 },
             }}
         />
