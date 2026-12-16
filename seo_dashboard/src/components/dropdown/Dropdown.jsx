@@ -1,5 +1,6 @@
 import * as React from 'react';
-import './style.css';
+import { Button } from '@/components/ui/button'
+
 
 const DropDown = ({ trigger, menu}) => {
     const [open, setOpen] = React.useState(false);
@@ -8,9 +9,9 @@ const DropDown = ({ trigger, menu}) => {
 
     return (
         <div className='dropdown'>
-            <button type='button' onClick={() => setOpen(!open)}>
+            <Button type='button' onClick={() => setOpen(!open)}>
                 {trigger}
-            </button>
+            </Button>
             {/* ? if open true... : if false...   */}
             {open && (
                 <ul className='menu' onClick={() => setOpen(false)}>

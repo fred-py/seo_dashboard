@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import DropDown from '../dropdown/Dropdown';
+import { Button } from '@/components/ui/button'
 import axios from 'axios';
 
 
@@ -96,12 +97,12 @@ const MetadataForm = ({
                             trigger={selectedLocation || 'Select Location'}
                             menu={metadata.location.map(loc => (
                                 <li key={loc} className='menu-item'>
-                                  <button
+                                  <Button
                                       type='button'
                                       onClick={() => setSelectedLocation(loc)}
                                   >
                                   {loc}
-                                  </button>
+                                  </Button>
                                 </li>
                             ))}
                           />
@@ -110,12 +111,12 @@ const MetadataForm = ({
                             trigger={selectedService || 'Select Service'}
                             menu={metadata.services.map(ser => (
                                 <li key={ser} className='menu-item'>
-                                  <button
+                                  <Button
                                       type='button'
                                       onClick={() => setSelectedService(ser)}
                                   >
                                   {ser.replace(/_/g, ' ')}  {/* Removes underscore on display only */} 
-                                  </button>
+                                  </Button>
                                 </li>
                             ))}
                         />

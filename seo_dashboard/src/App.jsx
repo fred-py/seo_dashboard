@@ -2,6 +2,8 @@ import * as React from 'react';
 import './App.css';
 import LineChart from './components/line-chart/LineChart'
 import MetadataForm from './components/form/Form';
+import { Button } from '@/components/ui/button'
+
 import axios from 'axios';
 import {
   SidebarProvider,
@@ -222,18 +224,19 @@ const App = () => {
             selectedService={selectedService}
             setSelectedService={setSelectedService}
           />
-          <button
+          <Button variant='default' 
             onClick={handleFetchRanking}
             disabled={!selectedLocation || !selectedService}
           >
             View Ranking
-          </button>
+          </Button>
           <p>The chart is based on the highest ranking URL under the unitedpropertyservices domain</p>
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
 
     <SidebarInset>
+    
       <div>
         <h2>UNITED ORGANIC SEO RANK</h2>
         <hr />
@@ -349,7 +352,7 @@ const Item = ({ item, onRemoveItem }) => (
   </li>
 )
 
-const Button = ({ type = 'button', handleClick, children }) => {
+const ButtonCustom = ({ type = 'button', handleClick, children }) => {
   // Using type as a property makes the component
   // more generic and allows for the type to be 
   // changed at the parent level eg. type="submit"
