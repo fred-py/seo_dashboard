@@ -14,6 +14,10 @@ const METADATA_ACTIONS = {
     METADATA_FETCH_FAILURE: 'METADATA_FETCH_FAILURE',
 }
 
+// Displays city name  only on ui
+
+const cityName = (location) =>
+  location.split(','[0].trim());
 
 const metadataReducer = (state, action) => {
     switch (action.type) {
@@ -92,31 +96,23 @@ const MetadataForm = ({
                 <p>Loading...</p>
                 ) : (
                     <>
-                        <h3>Location</h3>
                           <DropDown
-                            trigger={selectedLocation || 'Select Location'}
-                            menu={metadata.location.map(loc => (
-                                <li key={loc} className='menu-item'>
-                                  <Button
-                                      type='button'
-                                      onClick={() => setSelectedLocation(loc)}
-                                  >
-                                  {loc}
-                                  </Button>
-                                </li>
-                            ))}
+                            trigger={selectedLocation ? cityName(selectedLocation) : 'Select Location'}
+                            menu={metadata.location}
+                            value={selectedLocation}
+                            onValueChange={setSelectedLocation}
+                            label={cityName}
                           />
-                        <h3>Service</h3>
                         <DropDown
                             trigger={selectedService || 'Select Service'}
                             menu={metadata.services.map(ser => (
                                 <li key={ser} className='menu-item'>
-                                  <Button
+                                  <button
                                       type='button'
                                       onClick={() => setSelectedService(ser)}
                                   >
                                   {ser.replace(/_/g, ' ')}  {/* Removes underscore on display only */} 
-                                  </Button>
+                                  </button>
                                 </li>
                             ))}
                         />
