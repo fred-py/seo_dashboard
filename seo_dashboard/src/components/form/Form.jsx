@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import DropDown from '../dropdown/Dropdown';
 import { Button } from '@/components/ui/button'
 import axios from 'axios';
-
+import { cityName, removeUnderscore } from '@/lib/format';
 
 const METADATA_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/services/location/'
 //const METADATA_ENDPOINT = 'http://localhost:8000/services/location/'
@@ -14,10 +14,7 @@ const METADATA_ACTIONS = {
     METADATA_FETCH_FAILURE: 'METADATA_FETCH_FAILURE',
 }
 
-// Displays city name  only on ui
-
-const cityName = (location) =>
-  location.split(','[0].trim());
+ 
 
 const metadataReducer = (state, action) => {
     switch (action.type) {
@@ -82,6 +79,7 @@ const MetadataForm = ({
           fetchMetadata();
         }, [fetchMetadata]);
 
+        console.log(metadata.location)
         return (
             <>
                 { /*Error handling triggered if any issues 
@@ -101,20 +99,16 @@ const MetadataForm = ({
                             menu={metadata.location}
                             value={selectedLocation}
                             onValueChange={setSelectedLocation}
-                            label={cityName}
+                            label='Locations'
+                            formatLabel={cityName}
                           />
                         <DropDown
-                            trigger={selectedService || 'Select Service'}
-                            menu={metadata.services.map(ser => (
-                                <li key={ser} className='menu-item'>
-                                  <button
-                                      type='button'
-                                      onClick={() => setSelectedService(ser)}
-                                  >
-                                  {ser.replace(/_/g, ' ')}  {/* Removes underscore on display only */} 
-                                  </button>
-                                </li>
-                            ))}
+                            trigger={selectedService ? removeUnderscore(selectedService): 'Select Service'}
+                            menu={metadata.services}
+                            value={selectedService}
+                            onValueChange={setSelectedService}
+                            label='Services'
+                            formatLabel={removeUnderscore}
                         />
                     </>
                 )}
