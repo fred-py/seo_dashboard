@@ -11,6 +11,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarInset,
+  SidebarGroupLabel,
  } from './components/ui/sidebar';
 
 
@@ -216,6 +217,7 @@ const App = () => {
   return (
     <SidebarProvider>
     <Sidebar>
+      <SidebarGroupLabel className='justify-center text-center'>Filters</SidebarGroupLabel>
       <SidebarContent>
         <SidebarGroup>
           <MetadataForm
@@ -230,7 +232,6 @@ const App = () => {
           >
             View Ranking
           </Button>
-          <p>The chart is based on the highest ranking URL under the unitedpropertyservices domain</p>
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
@@ -248,6 +249,7 @@ const App = () => {
         ) : (
           hasData && <LineChart data={ranking} />
         )}
+        
       </div>
       
     </SidebarInset>

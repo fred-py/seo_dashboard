@@ -54,8 +54,8 @@ const RankingChart = ({ data }) => {
                     pad: 11,
                 },
                 
-                paper_bgcolor: '#242424',
-                plot_bgcolor: '#242424',
+                paper_bgcolor: '#090B0C',
+                plot_bgcolor: '#090B0C',
 
                 xaxis: { 
                     title: {
