@@ -22,33 +22,32 @@ import {
 // NOTE: General rule, if a variable does not need parameter from within
 // the function, it can/should be defined outside that function
 
-const STORY_ACTIONS = {
-  STORIES_FETCH_INIT: 'STORIES_FETCH_INIT',
-  STORIES_FETCH_SUCCESS: 'STORIES_FETCH_SUCCESS',
-  STORIES_FETCH_FAILURE: 'STORIES_FETCH_FAILURE',
-  REMOVE_STORY: 'REMOVE_STORY',
+const RANKING_ACTIONS = {
+  RANKING_FETCH_INIT: 'RANKING_FETCH_INIT',
+  RANKING_FETCH_SUCCESS: 'RANKING_FETCH_SUCCESS',
+  RANKING_FETCH_FAILURE: 'RANKING_FETCH_FAILURE',
 }
 
 
 
 const rankingReducer = (state, action) => {
-  // This reducer managers the state for stories
+  // This reducer managers the state for RANKING
   // based on the action type
   // Declarative programming
-  // If action.type=== 'REMOVE STORY'
+  // If action.type=== 'REMOVE RANKING'
   // Sets new list excluding item that
   // has been removed by clicking the button
   // New lists contains all items with an ObjectID
   // that is not equal !==(unequal value and obj type operator)
   // to the removed objectID
   switch (action.type) {
-    case STORY_ACTIONS.STORIES_FETCH_INIT:
+    case RANKING_ACTIONS.RANKING_FETCH_INIT:
       return {
         ...state,
         isLoading: true,
         isError: false,
       };
-    case STORY_ACTIONS.STORIES_FETCH_SUCCESS:
+    case RANKING_ACTIONS.RANKING_FETCH_SUCCESS:
       return {
         ...state,
         ranked: action.payload.ranked,
@@ -57,18 +56,18 @@ const rankingReducer = (state, action) => {
         isLoading: false,
         isError: false,
       };
-    case STORY_ACTIONS.STORIES_FETCH_FAILURE:
+    case RANKING_ACTIONS.RANKING_FETCH_FAILURE:
       return {
         ...state,
         isLoading: false,
         isError: true,
       };
     /*
-    case STORY_ACTIONS.REMOVE_STORY:
+    case RANKING_ACTIONS.REMOVE_RANKING:
       return {
         ...state,
         data: state.data.filter(
-          (story) => action.payload.objectID !== story.objectID
+          (RANKING) => action.payload.objectID !== RANKING.objectID
         ),
       } ; */
     default:
@@ -103,11 +102,15 @@ const useStorageState = (key, initialState) => {
 };
 
 
-
 //const API_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/fetch_all/';
-const API_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/fetch/rank/domains/';
-//const API_ENDPOINT = 'http://localhost:8000/fetch/rank/domains/';
 //const API_ENDPOINT = 'http://localhost:8000/fetch_all/';
+
+const DOMAIN_RANK_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/fetch/rank/domains/';
+//const DOMAIN_RANK_ENDPOINT = 'http://localhost:8000/fetch/rank/domains/';
+
+const TOP_10_ENDPOINT = 'https://seo-tracker.fastapicloud.dev/get/top-10/rank'
+//const TOP_10_ENDPOINT = 'http://localhost:8000/get/top-10/rank'
+
 // When no business logic is present and the function's only
 // purpose is to return a value, curly brackets can be removed
 const App = () => {
@@ -117,34 +120,46 @@ const App = () => {
     ''
   );
 
-  //  The empty dependency array ensures side effect 
-  // runs only once the component renders for the first time
-  const [ranking, dispatchRanking] = React.useReducer(
-    rankingReducer, 
-    { ranked: [],
+  const emptyDomainRank = {
+      ranked: [],
       unranked: [],
       dropped: [],
       isLoading: false,
       isError: false,
+  };
+
+  const emptyTop10Rank = {
+    data: [],
+    isLoading: false,
+    isError: false,
+  };
+
+  //  The empty dependency array ensures side effect 
+  // runs only once the component renders for the first time
+  const [ranking, dispatchRanking] = React.useReducer(
+    rankingReducer, 
+    {
+      domain: emptyDomainRank,
+      top10: emptyTop10Rank,
     }
   );
 
-  const locationServicesParam = () => {
-
-  }
 
   const [selectedLocation, setSelectedLocation] = React.useState(null)
   const [selectedService, setSelectedService] = React.useState(null)
+  const [selectedKeyword, setSelectedKeyword] = React.useState(null)
 
   // API params
-  const apiParams = {
+  const domainParams = {
     location: selectedLocation,
     service: selectedService,
     domain: 'unitedpropertyservices.au'  
   }
 
-
-
+  const top10Params = {
+    location: selectedLocation,
+    service: selectedService,
+  }
 
   // To be used for conditional rendering
   // of the chart
@@ -152,40 +167,55 @@ const App = () => {
   // ranking.ranked.length is not called
   const hasData = ranking.ranked && ranking.ranked.length > 0;
 
-  const handleFetchRanking = React.useCallback(async() => {
-    if (!apiParams.location || !apiParams.service) {
+  const handleFetchDomainRanking = React.useCallback(async() => {
+    if (!domainParams.location || !domainParams.service) {
       alert('Location and service must be selected')
       return;
     } 
-    console.log('selectedLocation:', selectedLocation)
-    console.log('selectedService:', selectedService)
-    dispatchRanking({ type: 'STORIES_FETCH_INIT' });
+    dispatchRanking({ type: 'RANKING_FETCH_INIT', key: 'domain'});
 
     try {
-      const result = await axios.post(API_ENDPOINT, apiParams)
+      const result = await axios.post(DOMAIN_RANK_ENDPOINT, domainParams)
 
       dispatchRanking({
-        type: 'STORIES_FETCH_SUCCESS',
+        type: 'RANKING_FETCH_SUCCESS',
+        key: 'domain',
         payload: result.data,
       });
       console.log(result.data)
     } catch {
-      dispatchRanking({type: 'STORIES_FETCH_FAILURE'})
+      dispatchRanking({type: 'RANKING_FETCH_FAILURE', key: 'domain'})
     } 
   }, [selectedLocation, selectedService]);
-    
-  {/*
-  React.useEffect(() => {
-    handleFetchRanking();
-  }, [handleFetchRanking]);
-  */}
+
+
+  const handleFetchTop10Rank = React.useCallback(async() => {
+    if (!top10Params.location || !top10Params.service) {
+      alert('Location and service must be selected')
+      return;
+    } 
+    dispatchRanking({ type: 'RANKING_FETCH_INIT', key: 'top10'});
+
+    try {
+      const result = await axios.post(TOP_10_ENDPOINT, top10Params)
+
+      dispatchRanking({
+        type: 'RANKING_FETCH_SUCCESS',
+        key: 'top10',
+        payload: result.data,
+      });
+      console.log(result.data)
+    } catch {
+      dispatchRanking({type: 'RANKING_FETCH_FAILURE', key: 'top10'})
+    } 
+  }, [selectedLocation, selectedService]);
   
-  const handleRemoveStory = (item) => {
-    dispatchRanking({
-      type: 'REMOVE_STORY',
-      payload: item,
-    });
-  };
+
+  const handleView = () => {
+    handleFetchDomainRanking();
+    //handleFetchTop10Rank();
+  }
+
 
   // Use 'event' as a parameter to access
   // the event object in an event handler
@@ -193,33 +223,20 @@ const App = () => {
     setSearchTerm(event.target.value);
   };
   
-  {/*const searchedStories = ranking.ranked.filter((story) => {
-    // Checks if story title exits
+  {/*const searchedRANKING = ranking.ranked.filter((RANKING) => {
+    // Checks if RANKING title exits
     // Returns boolean
     // toLowerCase() method must be call on both 
     // existing title and title input
-    return story.keyword.toLowerCase().includes(searchTerm.toLowerCase());
+    return RANKING.keyword.toLowerCase().includes(searchTerm.toLowerCase());
   }); */}
-
-  // Checkbox
-  const [checkedOne, setCheckedOne] = React.useState(false);
-  const [checkedTwo, setCheckedTwo] = React.useState(false);
-
-  const handleCheckboxOne = () => {
-    setCheckedOne(!checkedOne);
-  }
-
-  const handleCheckboxTwo = () => {
-    setCheckedTwo(!checkedTwo);
-  }
-  
 
   return (
     <SidebarProvider>
     <Sidebar>
-      <SidebarGroupLabel className='justify-center text-center'>Filters</SidebarGroupLabel>
       <SidebarContent>
         <SidebarGroup>
+        <SidebarGroupLabel className='justify-center text-center'>Domain Ranking Overtime</SidebarGroupLabel>
           <MetadataForm
             selectedLocation={selectedLocation}
             setSelectedLocation={setSelectedLocation}
@@ -227,13 +244,21 @@ const App = () => {
             setSelectedService={setSelectedService}
           />
           <Button variant='default' 
-            onClick={handleFetchRanking}
+            onClick={handleView}
             disabled={!selectedLocation || !selectedService}
           >
             View Ranking
           </Button>
         </SidebarGroup>
       </SidebarContent>
+
+      <SidebarContent>
+        <SidebarGroup>
+        <SidebarGroupLabel className='justify-center text-center'>Top 10 By Keyword</SidebarGroupLabel>
+          
+        </SidebarGroup>
+      </SidebarContent>
+
     </Sidebar>
 
     <SidebarInset>
